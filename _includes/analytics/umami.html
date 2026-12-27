@@ -1,0 +1,12 @@
+<!-- Umami (loaded asynchronously after window load to avoid blocking page load on slow networks) -->
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = '{{ site.analytics.umami.domain }}/script.js';
+      script.setAttribute('data-website-id', '{{ site.analytics.umami.id }}');
+      document.head.appendChild(script);
+    }, 0);
+  });
+</script>
