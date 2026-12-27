@@ -16,10 +16,10 @@ timezone: Asia/Shanghai
 
 title: 晓东的笔记 # the main title
 
-tagline: Graphics / Engine / Poker / Board Games # it will display as the subtitle
+tagline: Graphics / Games / Essays # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  彭晓东的个人技术笔记，记录计算机图形学、几何处理、渲染引擎、扑克与桌游相关的学习、调试和项目思考。
+  彭晓东的个人网站，记录图形学与工程实践、扑克与桌游设计，以及日常阅读与思考的文章。
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
