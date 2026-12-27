@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Dynamic UI, Simplicial Mesh Canvas, Spotlight Cards & Whale Easter Egg
+   Lightweight, GPU-composited, auto-adapts to Chirpy light/dark modes
+   ========================================================================== */
+
+:root {
+  --xd-accent-rgb: 50, 148, 206;
+  --xd-accent-strong: #2d8fd5;
+  --xd-accent-soft: #63c5f2;
+  --xd-spotlight-alpha: 0.085;
+  --xd-card-hover-border: rgba(50, 148, 206, 0.34);
+  --xd-card-hover-shadow: 0 10px 28px -10px rgba(24, 59, 92, 0.14);
+}
+
+html[data-mode="dark"] {
+  --xd-accent-rgb: 78, 182, 238;
+  --xd-accent-strong: #4eb6ee;
+  --xd-accent-soft: #8bd8ff;
+  --xd-spotlight-alpha: 0.12;
+  --xd-card-hover-border: rgba(78, 182, 238, 0.36);
+  --xd-card-hover-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode="light"]) {
+    --xd-accent-rgb: 78, 182, 238;
+    --xd-accent-strong: #4eb6ee;
+    --xd-accent-soft: #8bd8ff;
+    --xd-spotlight-alpha: 0.12;
+    --xd-card-hover-border: rgba(78, 182, 238, 0.36);
+    --xd-card-hover-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* 1. Top Reading Progress Bar */
+.xd-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 2050;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #2575b8 0%,
+    var(--xd-accent-strong) 55%,
+    var(--xd-accent-soft) 100%
+  );
+  box-shadow: 0 0 8px rgba(var(--xd-accent-rgb), 0.45);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.xd-reading-progress.is-active {
+  opacity: 1;
+}
+
+/* 2. Geometric Simplicial Mesh Layers (Sidebar + Subtle Right Edge) */
+#sidebar > *:not(.xd-sidebar-mesh-wrap) {
+  position: relative;
+  z-index: 1;
+}
+
+.xd-sidebar-mesh-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.xd-mesh-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.xd-edge-mesh-wrap {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(24vw, 280px);
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 1199.98px) {
+  .xd-edge-mesh-wrap {
+    display: none;
+  }
+}
+
+/* 3. Post Card Cursor Spotlight, Hover Lift & Sidebar Micro-interactions */
+#post-list .card-wrapper {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+#post-list .card-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    420px circle at var(--xd-mx, 50%) var(--xd-my, 50%),
+    rgba(var(--xd-accent-rgb), var(--xd-spotlight-alpha)),
+    transparent 68%
+  );
+}
+
+#post-list .card-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+#post-list .card-wrapper:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--xd-card-hover-border) !important;
+  box-shadow: var(--xd-card-hover-shadow) !important;
+}
+
+#post-list .card-wrapper:hover::before {
+  opacity: 1;
+}
+
+#post-list .card-wrapper .card-title {
+  transition: color 0.22s ease;
+}
+
+#post-list .card-wrapper:hover .card-title {
+  color: var(--xd-accent-strong);
+}
+
+#sidebar ul.nav li.nav-item a.nav-link {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+#sidebar ul.nav li.nav-item:not(.active) a.nav-link:hover {
+  transform: translateX(3px);
+}
+
+/* Staggered subtle entrance */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes xd-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #post-list .card-wrapper {
+    animation: xd-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #post-list .card-wrapper:nth-child(1) { animation-delay: 0ms; }
+  #post-list .card-wrapper:nth-child(2) { animation-delay: 60ms; }
+  #post-list .card-wrapper:nth-child(3) { animation-delay: 120ms; }
+  #post-list .card-wrapper:nth-child(4) { animation-delay: 170ms; }
+  #post-list .card-wrapper:nth-child(5) { animation-delay: 220ms; }
+
+  main article > header,
+  main article .content {
+    animation: xd-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* 4. Blue Whale Avatar Breathing Halo & Geometric Bubble Particles */
+#avatar {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease !important;
+}
+
+#avatar:hover {
+  transform: translateY(-2px) scale(1.035);
+  box-shadow:
+    0 0 0 4px rgba(var(--xd-accent-rgb), 0.2),
+    0 8px 22px -4px rgba(var(--xd-accent-rgb), 0.32) !important;
+}
+
+@keyframes xd-whale-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.92) rotate(-3deg); }
+  65% { transform: scale(1.06) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+#avatar.is-spouting {
+  animation: xd-whale-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xd-bubble-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 2100;
+  will-change: transform, opacity;
+}
+
+.xd-bubble-circle {
+  border-radius: 50%;
+  border: 1.3px solid rgba(var(--xd-accent-rgb), 0.72);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.8),
+    rgba(var(--xd-accent-rgb), 0.18) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(var(--xd-accent-rgb), 0.22);
+}
